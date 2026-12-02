@@ -1,3 +1,9 @@
+# [2.77.0](https://github.com/Th3S4mur41/th3s4mur41.me/compare/v2.76.1...v2.77.0) (2026-12-02)
+
+### Features
+
+* add first HTMHell Advent Calendar post ([#2712](https://github.com/Th3S4mur41/th3s4mur41.me/issues/2712)) ([bbdccdc](https://github.com/Th3S4mur41/th3s4mur41.me/commit/bbdccdc8bdd88e941fdb60dda7929c31beeccc0b))
+
 ## [2.76.1](https://github.com/Th3S4mur41/th3s4mur41.me/compare/v2.76.0...v2.76.1) (2026-12-02)
 
 ### Bug Fixes
