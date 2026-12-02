@@ -1,3 +1,9 @@
+## [2.76.1](https://github.com/Th3S4mur41/th3s4mur41.me/compare/v2.76.0...v2.76.1) (2026-12-02)
+
+### Bug Fixes
+
+* **ATProto:** respect publication date filtering in sync script ([#2711](https://github.com/Th3S4mur41/th3s4mur41.me/issues/2711)) ([15e9ac7](https://github.com/Th3S4mur41/th3s4mur41.me/commit/15e9ac74591dc7d6d8b1dce827f1cc3879bd1c12))
+
 # [2.76.0](https://github.com/Th3S4mur41/th3s4mur41.me/compare/v2.75.2...v2.76.0) (2026-11-20)
 
 ### Features
