@@ -237,6 +237,7 @@ async function findMarkdownFiles(dir) {
 }
 
 async function loadPosts(contentDir, postSlug) {
+	const now = Date.now();
 	const contentRoot = await realpath(resolve(process.cwd(), "content"));
 	const files = await findMarkdownFiles(contentDir);
 	const discoveredPosts = [];
@@ -303,9 +304,12 @@ async function loadPosts(contentDir, postSlug) {
 		});
 	}
 
+	// Future children still identify their parent as a series container.
 	const allBlogSlugs = discoveredPosts.filter((post) => post.section === "blog").map((post) => post.slug);
 	const posts = discoveredPosts.filter(
-		(post) => post.section !== "blog" || !isSeriesContainerSlug(post.slug, allBlogSlugs),
+		(post) =>
+			new Date(post.publishedAt).getTime() <= now &&
+			(post.section !== "blog" || !isSeriesContainerSlug(post.slug, allBlogSlugs)),
 	);
 
 	posts.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
