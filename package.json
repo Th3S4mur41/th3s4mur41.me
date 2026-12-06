@@ -22,10 +22,10 @@
 	"homepage": "https://th3s4mur41.me",
 	"dependencies": {
 		"@astrojs/markdown-satteri": "^0.4.10",
-		"@astrojs/rss": "^4.0.19",
-		"@astrojs/sitemap": "^3.7.6",
+		"@astrojs/rss": "^4.0.20",
+		"@astrojs/sitemap": "^3.7.7",
 		"@fontsource/cascadia-code": "^5.3.0",
-		"astro": "^7.4.13",
+		"astro": "^7.4.14",
 		"baseline-status": "^1.2.0",
 		"github-slugger": "^2.0.0",
 		"hast-util-from-html": "^2.1.0",
