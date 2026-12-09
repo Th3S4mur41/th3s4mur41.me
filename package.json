@@ -24,7 +24,7 @@
 		"@astrojs/markdown-satteri": "^0.4.10",
 		"@astrojs/rss": "^4.0.20",
 		"@astrojs/sitemap": "^3.7.7",
-		"@fontsource/cascadia-code": "^5.3.0",
+		"@fontsource/cascadia-code": "^5.3.1",
 		"astro": "^7.4.14",
 		"baseline-status": "^1.2.1",
 		"github-slugger": "^2.0.0",
