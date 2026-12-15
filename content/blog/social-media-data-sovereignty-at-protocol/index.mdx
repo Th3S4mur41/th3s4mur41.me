@@ -1,5 +1,5 @@
 ---
-title: 'Social media and data sovereignty: My experience with the AT Protocol'
+title: 'Social media and data sovereignty: my experience with the AT Protocol'
 date: 2026-12-18T00:00:00Z
 description: >-
   Why my experience moving my Bluesky account to a European server makes me think social media belongs in the conversation about data sovereignty.
@@ -13,47 +13,47 @@ keywords:
   - social media
 ---
 
-# Social media and data sovereignty: My experience with the AT Protocol
+# Social media and data sovereignty: my experience with the AT Protocol
 
 We talk a lot about data sovereignty in Europe. Companies, public institutions and countries are looking at their dependence on US big tech and considering self-hosted solutions, European hosting and open-source alternatives.
 
-For example, [France plans to roll out its own video conferencing tool, Visio, across state services by 2027](https://presse.economie.gouv.fr/souverainete-numerique-letat-generalise-visio-sa-solution-de-visioconference-securisee-et-souveraine-a-destination-des-agents-publics/), with the goal of moving away from non-European solutions. In Germany, [Schleswig-Holstein has made LibreOffice the standard for its state administration](https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/I/Presse/PI/2025/cds/251204_cds_open-source), replacing Microsoft Office on many workstations. The [European Commission is also promoting open and interoperable digital ecosystems](https://commission.europa.eu/news-and-media/news/commission-boosts-open-and-interoperable-digital-ecosystems-public-administrations-2026-06-03_en).
+[France plans to roll out its own video conferencing tool, Visio, across state services by 2027](https://presse.economie.gouv.fr/souverainete-numerique-letat-generalise-visio-sa-solution-de-videoconference-securisee-et-souveraine-a-destination-des-agents-publics/), with the goal of moving away from non-European solutions. In Germany, [Schleswig-Holstein has made LibreOffice the standard for its state administration](https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/I/Presse/PI/2025/cds/251204_cds_open-source), replacing Microsoft Office on many workstations. The [European Commission is also promoting open and interoperable digital ecosystems](https://commission.europa.eu/news-and-media/news/commission-boosts-open-and-interoperable-digital-ecosystems-public-administrations-2026-06-03_en).
 
-From my experience, that shift hasn't really reached social media yet. I have very few colleagues on Bluesky or Mastodon. Many focus on LinkedIn for its business aspect, while some use X (formerly Twitter), which is closer to Bluesky in terms of user experience.
+From my experience, that shift hasn't really reached social media yet. I have few colleagues on Bluesky or Mastodon. Most focus on LinkedIn for its business aspect, while some use X (formerly Twitter), which is closer to Bluesky in terms of user experience.
 
-When I suggest that colleagues consider Bluesky for their personal or company social media strategy, I'm often met with scepticism or rejection. Some say it doesn't fit the business strategy. Others associate Bluesky with people who left X after Elon Musk took over and feel those users' political views don't align with their own.
+When I suggest that colleagues consider Bluesky for their personal or company social media strategy, I'm often met with scepticism: some say it doesn't fit their business strategy, while others associate the platform with people who left X after Elon Musk took over and feel those users' political views don't align with their own.
 
 These concerns can be valid, at least in part. But I think they miss the most important points: digital sovereignty and the value of an open platform.
 
-I think that's a missed opportunity, especially in the tech industry. If we care about having more control over our digital infrastructure, shouldn't we also consider where we build our social presence? We should be able to lead by example instead of waiting for mass adoption.
+I think that's a missed opportunity in the tech industry. If we care about having more control over our digital infrastructure, shouldn't we also consider where we build our social presence? We should be able to lead by example instead of waiting for mass adoption.
 
-## It isn't just about Bluesky
+## Beyond Bluesky
 
-Bluesky isn't the first alternative to offer a different approach. Mastodon did that before. I've used Mastodon too, but I never quite liked its user experience.
+Bluesky isn't the first alternative to offer a different approach. Mastodon did that before. I've used Mastodon too, but I never quite liked its user experience. Each server hosts its own web interface, though you can also use independent apps. The interface felt less familiar and less polished to me than other platforms, which added a learning curve. Finding people on other servers was sometimes tricky too.
 
-Bluesky, on the other hand, feels familiar if you've used a microblogging app like X. You can post, follow people, reply and share posts without having to learn a completely new tool.
+Bluesky feels familiar if you've used a social media app like X. Its familiar interface makes it easy to post and interact without learning a completely new tool.
 
-What works better for me is not just Bluesky as an app, but the [AT Protocol](https://atproto.com/) underneath it. Bluesky is one app built on the protocol. The protocol also lets you choose where your account is hosted and which app you use to interact with it.
+The [AT Protocol](https://atproto.com/) underneath Bluesky works better for me. Bluesky is one app built on the protocol. The protocol also lets you choose where your account is hosted and which app you use to interact with it.
 
 I started with a regular Bluesky account. At some point, I wanted my account data hosted in Europe, so I moved it to [npmx.social](https://npmx.dev/pds), a Personal Data Server (PDS) hosted in Germany. [Eurosky](https://eurosky.tech/) or self-hosting would have been other options.
 
-Later, I switched from the Bluesky app to [mu](https://mu.social/), Eurosky's fork of Bluesky. Through both changes, the user experience stayed almost the same: I could still interact with the same people in the same way.
+Later, I switched from the Bluesky app to [mu](https://mu.social/), Eurosky's fork of Bluesky. Through both changes, my feeds, follows, and conversations stayed with me, so I could keep interacting with the same people in the same way.
 
 That's what makes the difference for me. I could change where my account is hosted and which app I use without leaving the people I interact with behind. And if I'm no longer happy with my setup, I can choose to move again.
 
-## A closer look at AT Protocol
+## The AT Protocol
 
-For completeness, here are a few technical details about what moving an account changes and what else the protocol makes possible.
+For completeness, I wanted to share the following technical details about what moving an account changes and what else the protocol makes possible.
 
 ### What moving your account does and doesn't change
 
 A PDS hosts your account, including your public posts and media. AT Protocol is designed to let you [move your account to another PDS](https://atproto.com/guides/account-migration) while keeping your identity and content. That is different from starting over on a separate platform and asking everyone to follow you again.
 
-But hosting my account in Europe doesn't mean all my data stays in Europe. Public posts are distributed to other services on the network, and different parts of the experience can rely on different providers. For example, [Eurosky's transparency page](https://eurosky.tech/transparency/) explains which services mu operates in Europe and where it still relies on Bluesky infrastructure, including for direct messages and search.
+However hosting my account in Europe doesn't mean all my data stays in Europe. Public posts are distributed to other services on the network, and different parts of the experience can rely on different providers. [Eurosky's transparency page](https://eurosky.tech/transparency/) explains which services mu operates in Europe and where it still relies on Bluesky infrastructure, including for direct messages and search.
 
-Migration isn't necessarily a single click either, and not all app-specific data is stored in the PDS. The [migration guide](https://atproto.com/guides/account-migration) notes that some preferences and data may live in external services. Choosing a European PDS changes where my account is hosted; it doesn't guarantee complete independence or privacy.
+Migration might be a bit technical, and not all app-specific data is stored in the PDS. The [migration guide](https://atproto.com/guides/account-migration) notes that some preferences and data may live in external services. Choosing a European PDS changes where my account is hosted, it doesn't guarantee complete independence or privacy.
 
-Bluesky was the first app built on AT Protocol, and some parts of the experience are still closely tied to its services. The protocol is still evolving, though, so there is room for other providers to offer more of those services in the future.
+Bluesky was the first app built on AT Protocol, and some parts of the experience are still closely tied to its services. The protocol is still developing, though, so there is room for other providers to offer more of those services in the future.
 
 ### Sharing links between apps
 
@@ -63,7 +63,7 @@ One [proposal in the AT Protocol discussions](https://github.com/bluesky-social/
 
 ### Building on an open API
 
-The open API matters to me as someone who hosts a blog. It makes it possible to retrieve public interactions, such as likes and reposts, and display them alongside a post. My site currently uses Webmentions to display reactions. If you interact with this post on Bluesky, your interaction may appear below after the site is rebuilt.
+The open API matters to me as someone who hosts a blog. It lets me show public likes and reposts alongside a post. My site currently uses Webmentions to display reactions. If you interact with this post on Bluesky, your interaction may appear below after the site is rebuilt.
 
 I could also use replies to a social post as a comment section on my blog, without hosting my own database or moving from a static site to a CMS. The replies would still be public on the social network.
 
@@ -71,4 +71,4 @@ I could also use replies to a social post as a comment section on my blog, witho
 
 An audience matters, and I understand why organizations focus on the platforms where their colleagues, customers and communities already are. I'm not suggesting that everyone abandon LinkedIn, X or other social platforms tomorrow.
 
-But waiting until everyone else has moved means keeping our social presence dependent on the same closed platforms we are trying to move away from elsewhere. If you work in tech (or even if you don't), why not try an AT Protocol app alongside the platforms you already use? You don't need to wait for everyone else to move before taking part.
+Waiting until everyone else has moved means keeping our social presence dependent on the same closed platforms we are trying to move away from elsewhere. If you work in tech (or even if you don't), why not try an AT Protocol app alongside the platforms you already use? You don't need to wait for everyone else to move before taking part.
