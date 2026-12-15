@@ -46,3 +46,7 @@ reports/
 .env.local
 .env.production
 .env.*.local
+
+# Vale packages
+.config/vale/*
+!.config/vale/Blog/

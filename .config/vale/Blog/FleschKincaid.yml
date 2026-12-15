@@ -1,0 +1,15 @@
+extends: Readability.FleschKincaid
+message: "Flesch-Kincaid grade level is %s (above 12). Review sentence complexity; keep precise technical terms and necessary detail."
+level: suggestion
+condition: "> 12"
+
+tests:
+  - name: below-technical-review-threshold
+    input: |
+      We can keep the code and the tests in one place so the team can find them, check each change, and see what went wrong when a build fails or a new bug shows up in the app we ship.
+    want: ""
+  - name: above-technical-review-threshold
+    input: |
+      We can keep the code and the tests in one place so the team can find them, check each change, and see what went wrong when a build fails or a new bug shows up in the new app we ship.
+    want: |
+      1:1:Blog.FleschKincaid:Flesch-Kincaid grade level is 12.20 (above 12). Review sentence complexity; keep precise technical terms and necessary detail.
