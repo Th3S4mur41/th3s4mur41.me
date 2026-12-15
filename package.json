@@ -45,7 +45,7 @@
 	"devDependencies": {
 		"@astrojs/mdx": "^8.2.0",
 		"@atproto/api": "^0.34.0",
-		"@biomejs/biome": "2.6.10",
+		"@biomejs/biome": "2.6.11",
 		"@commitlint/cli": "^21.3.0",
 		"@commitlint/config-conventional": "^21.0.2",
 		"@semantic-release/changelog": "^7.0.0",
