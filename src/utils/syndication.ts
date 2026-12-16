@@ -1,6 +1,8 @@
 import { z } from "astro/zod";
 import { SITE_CONFIG } from "./config.js";
 
+const BLUESKY_HOSTNAMES = ["bsky.app", "mu.social"];
+const LINKEDIN_HOSTNAMES = ["linkedin.com", "lnkd.in"];
 const BLUESKY_HANDLES = new Map([["th3s4mur41.me", SITE_CONFIG.atproto.did]]);
 const BLUESKY_AUTHORITY = "(did:[a-z0-9]+:[A-Za-z0-9._:%-]+|[A-Za-z0-9.-]+)";
 const BLUESKY_RECORD_KEY = "([A-Za-z0-9._~:-]{1,512})";
@@ -28,10 +30,7 @@ export function getBlueskyPostUri(url: string): string | null {
 			return null;
 		}
 		const hostname = parsed.hostname.replace(/^www\./, "");
-		if (
-			(parsed.protocol !== "http:" && parsed.protocol !== "https:") ||
-			(hostname !== "bsky.app" && hostname !== "mu.social")
-		)
+		if ((parsed.protocol !== "http:" && parsed.protocol !== "https:") || !BLUESKY_HOSTNAMES.includes(hostname))
 			return null;
 		match = BLUESKY_WEB_PATH.exec(parsed.pathname);
 	}
@@ -74,7 +73,7 @@ export function getSyndicationLink(url: string): { url: string; label: string } 
 	}
 
 	const hostname = parsed.hostname.replace(/^www\./, "");
-	if (hostname === "bsky.app" || hostname === "mu.social") return getBlueskyLink(url);
-	if (hostname === "linkedin.com" || hostname === "lnkd.in") return getLinkedInLink(url);
+	if (BLUESKY_HOSTNAMES.includes(hostname)) return getBlueskyLink(url);
+	if (LINKEDIN_HOSTNAMES.includes(hostname)) return getLinkedInLink(url);
 	return { url, label: hostname };
 }
