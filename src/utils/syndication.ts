@@ -6,7 +6,8 @@ const LINKEDIN_HOSTNAMES = ["linkedin.com", "lnkd.in"];
 const BLUESKY_HANDLES = new Map([["th3s4mur41.me", SITE_CONFIG.atproto.did]]);
 const BLUESKY_AUTHORITY = "(did:[a-z0-9]+:[A-Za-z0-9._:%-]+|[A-Za-z0-9.-]+)";
 const BLUESKY_RECORD_KEY = "([A-Za-z0-9._~:-]{1,512})";
-const BLUESKY_AT_URI = new RegExp(`^at://${BLUESKY_AUTHORITY}/app\\.bsky\\.feed\\.post/${BLUESKY_RECORD_KEY}$`);
+const AT_SCHEME = /^[aA][tT]:/;
+const BLUESKY_AT_URI = new RegExp(`^[aA][tT]://${BLUESKY_AUTHORITY}/app\\.bsky\\.feed\\.post/${BLUESKY_RECORD_KEY}$`);
 const BLUESKY_WEB_PATH = new RegExp(`^/profile/([^/]+)/post/${BLUESKY_RECORD_KEY}/?$`);
 const BLUESKY_POST_PATH = /^\/profile\/[^/]+\/post(?:\/|$)/;
 // Syntax follows the AT Protocol handle and DID specifications.
@@ -17,7 +18,7 @@ const DID = /^did:[a-z]+:(?:[a-zA-Z0-9._:-]|%[a-fA-F0-9]{2})*(?:[a-zA-Z0-9._-]|%
 // and may otherwise accept AT URIs for collections other than Bluesky posts.
 export const syndicationUrlSchema = z.string().refine(
 	(url) => {
-		if (url.startsWith("at://")) return getBlueskyPostUri(url) !== null;
+		if (AT_SCHEME.test(url)) return getBlueskyPostUri(url) !== null;
 		if (!z.string().url().safeParse(url).success) return false;
 		return getSyndicationLink(url) !== null;
 	},
@@ -33,7 +34,7 @@ function isValidBlueskyAuthority(authority: string): boolean {
 export function getBlueskyPostUri(url: string): string | null {
 	let match: RegExpExecArray | null;
 	let authority: string;
-	if (url.startsWith("at://")) {
+	if (AT_SCHEME.test(url)) {
 		match = BLUESKY_AT_URI.exec(url);
 		if (!match) return null;
 		authority = match[1];
@@ -69,7 +70,7 @@ function getBlueskyLink(url: string): { url: string; label: string } | null {
 	const uri = getBlueskyPostUri(url);
 	if (!uri) {
 		// Preserve existing links to Bluesky pages that are not post URLs.
-		return url.startsWith("at://") || BLUESKY_POST_PATH.test(new URL(url).pathname) ? null : { url, label: "Bluesky" };
+		return AT_SCHEME.test(url) || BLUESKY_POST_PATH.test(new URL(url).pathname) ? null : { url, label: "Bluesky" };
 	}
 
 	const match = BLUESKY_AT_URI.exec(uri);
@@ -86,7 +87,7 @@ function getLinkedInLink(url: string): { url: string; label: string } {
 }
 
 export function getSyndicationLink(url: string): { url: string; label: string } | null {
-	if (url.startsWith("at://")) return getBlueskyLink(url);
+	if (AT_SCHEME.test(url)) return getBlueskyLink(url);
 
 	let parsed: URL;
 	try {

@@ -109,6 +109,25 @@ describe("getSyndicationLink", () => {
 		});
 	});
 
+	it.each(["AT", "At", "aT"])("normalizes a %s scheme without changing identifier case", (scheme) => {
+		const url = `${scheme}://did:plc:xetli7nktzsvhl74bhl4r4yx/app.bsky.feed.post/3moiifcssts2n`;
+		expect(getBlueskyPostUri(url)).toBe(postUri);
+		expect(getSyndicationLink(url)).toEqual({ url: postUrl, label: "Bluesky" });
+		expect(syndicationUrlSchema.safeParse(url).success).toBe(true);
+	});
+
+	it.each([
+		"AT://other.bsky.social/app.bsky.actor.profile/self",
+		"At://-bad.example/app.bsky.feed.post/3moiifcssts2n",
+		"aT://DID:plc:abc/app.bsky.feed.post/3moiifcssts2n",
+		"AT://other.bsky.social/APP.bsky.feed.post/3moiifcssts2n",
+		"AT:other.bsky.social",
+	])("rejects invalid or unsupported AT URIs regardless of scheme case: %s", (url) => {
+		expect(getBlueskyPostUri(url)).toBeNull();
+		expect(getSyndicationLink(url)).toBeNull();
+		expect(syndicationUrlSchema.safeParse(url).success).toBe(false);
+	});
+
 	it.each([
 		"at://did:plc:abc/app.bsky.actor.profile/self",
 		"at://did:plc:abc/app.bsky.feed.post/",
