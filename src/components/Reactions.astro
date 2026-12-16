@@ -1,11 +1,13 @@
 ---
 // src/components/Reactions.astro
+
+import { getSyndicationLink } from "../utils/syndication";
 import type { ProcessedWebmentions } from "../utils/webmentions";
 
 interface Props {
 	/** Processed webmention data to display (optional, defaults to empty) */
 	webmentions?: ProcessedWebmentions;
-  /** Optional list of syndicated social post URLs */
+  /** Optional list of syndicated social post URLs or Bluesky post AT URIs */
   syndicationLinks?: string[];
 }
 
@@ -43,23 +45,10 @@ function getSafeHttpUrl(url: string | undefined): URL | null {
 }
 
 const validSyndicationLinks = syndicationLinks
-  .map((url) => {
-    try {
-      const parsed = new URL(url);
-      return { url, hostname: parsed.hostname.replace(/^www\./, "") };
-    } catch {
-      return null;
-    }
-  })
-  .filter((entry): entry is { url: string; hostname: string } => Boolean(entry));
+  .map(getSyndicationLink)
+  .filter((entry): entry is { url: string; label: string } => entry !== null);
 
 const hasSyndication = validSyndicationLinks.length > 0;
-
-function getPlatformLabel(hostname: string) {
-  if (hostname === "bsky.app") return "Bluesky";
-  if (hostname === "linkedin.com") return "LinkedIn";
-  return hostname;
-}
 ---
 
 {
@@ -130,7 +119,7 @@ function getPlatformLabel(hostname: string) {
         Join the conversation on {validSyndicationLinks.map((link, index) => (
           <>
             {index > 0 ? (index === validSyndicationLinks.length - 1 ? " and " : ", ") : ""}
-            <a href={link.url} target="_blank" rel="external noopener syndication">{getPlatformLabel(link.hostname)}</a>
+            <a href={link.url} target="_blank" rel="external noopener syndication">{link.label}</a>
           </>
         ))}
       </p>
