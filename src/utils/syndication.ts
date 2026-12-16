@@ -1,0 +1,80 @@
+import { z } from "astro/zod";
+import { SITE_CONFIG } from "./config.js";
+
+const BLUESKY_HANDLES = new Map([["th3s4mur41.me", SITE_CONFIG.atproto.did]]);
+const BLUESKY_AUTHORITY = "(did:[a-z0-9]+:[A-Za-z0-9._:%-]+|[A-Za-z0-9.-]+)";
+const BLUESKY_RECORD_KEY = "([A-Za-z0-9._~:-]{1,512})";
+const BLUESKY_AT_URI = new RegExp(`^at://${BLUESKY_AUTHORITY}/app\\.bsky\\.feed\\.post/${BLUESKY_RECORD_KEY}$`);
+const BLUESKY_WEB_PATH = new RegExp(`^/profile/${BLUESKY_AUTHORITY}/post/${BLUESKY_RECORD_KEY}/?$`);
+
+// AT URIs need separate validation: URL validators can reject DID authorities
+// and may otherwise accept AT URIs for collections other than Bluesky posts.
+export const syndicationUrlSchema = z
+	.string()
+	.refine(
+		(url) => (url.startsWith("at://") ? getBlueskyPostUri(url) !== null : z.string().url().safeParse(url).success),
+		{ message: "Expected a URL or a Bluesky post AT URI" },
+	);
+
+export function getBlueskyPostUri(url: string): string | null {
+	let match: RegExpExecArray | null;
+	if (url.startsWith("at://")) {
+		match = BLUESKY_AT_URI.exec(url);
+	} else {
+		let parsed: URL;
+		try {
+			parsed = new URL(url);
+		} catch {
+			return null;
+		}
+		const hostname = parsed.hostname.replace(/^www\./, "");
+		if (
+			(parsed.protocol !== "http:" && parsed.protocol !== "https:") ||
+			(hostname !== "bsky.app" && hostname !== "mu.social")
+		)
+			return null;
+		match = BLUESKY_WEB_PATH.exec(parsed.pathname);
+	}
+
+	if (!match || match[2] === "." || match[2] === "..") return null;
+
+	// Use a known DID for a stable identifier; unknown handles remain usable
+	// without requiring a network lookup during the build.
+	const authority = BLUESKY_HANDLES.get(match[1].toLowerCase()) ?? match[1];
+	return `at://${authority}/app.bsky.feed.post/${match[2]}`;
+}
+
+function getBlueskyLink(url: string): { url: string; label: string } | null {
+	const uri = getBlueskyPostUri(url);
+	if (!uri) {
+		// Preserve existing links to Bluesky pages that are not post URLs.
+		return url.startsWith("at://") ? null : { url, label: "Bluesky" };
+	}
+
+	const match = BLUESKY_AT_URI.exec(uri);
+	if (!match) return null;
+
+	// Keep the AT URI as the common identifier, but render an HTTPS link until
+	// AT protocol links are widely supported by clients.
+	return { url: `https://bsky.app/profile/${match[1]}/post/${match[2]}`, label: "Bluesky" };
+}
+
+function getLinkedInLink(url: string): { url: string; label: string } {
+	return { url, label: "LinkedIn" };
+}
+
+export function getSyndicationLink(url: string): { url: string; label: string } | null {
+	if (url.startsWith("at://")) return getBlueskyLink(url);
+
+	let parsed: URL;
+	try {
+		parsed = new URL(url);
+	} catch {
+		return null;
+	}
+
+	const hostname = parsed.hostname.replace(/^www\./, "");
+	if (hostname === "bsky.app" || hostname === "mu.social") return getBlueskyLink(url);
+	if (hostname === "linkedin.com") return getLinkedInLink(url);
+	return { url, label: hostname };
+}

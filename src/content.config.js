@@ -8,6 +8,7 @@ import { SITE_CONFIG } from "./utils/config.js";
 // 3. Import reading-time computation
 import { computeReadingTime } from "./utils/readingTime.js";
 import { toSiteStandardDocumentUri } from "./utils/siteStandard.js";
+import { syndicationUrlSchema } from "./utils/syndication.ts";
 import { ALLOWED_TAGS } from "./utils/tags.js";
 
 const CONTENT_BASE = "./content";
@@ -46,7 +47,7 @@ const blogSchema = ({ image }) =>
 				}),
 			)
 			.optional(),
-		syndication: z.array(z.string().url()).optional(),
+		syndication: z.array(syndicationUrlSchema).optional(),
 		coauthors: z
 			.array(
 				z.object({
@@ -75,7 +76,7 @@ const speakingSchema = ({ image }) =>
 		// Optional override for content published/hosted elsewhere.
 		publisherName: z.string().optional(),
 		publisherUrl: z.string().url().optional(),
-		syndication: z.array(z.string().url()).optional(),
+		syndication: z.array(syndicationUrlSchema).optional(),
 		reactions: z.boolean().optional().default(true),
 	});
 
@@ -99,7 +100,7 @@ const notesSchema = z.object({
 	tags: z.array(z.enum(ALLOWED_TAGS)).optional(),
 	keywords: z.array(z.string()).optional(),
 	canonical: z.string().optional(),
-	syndication: z.array(z.string().url()).optional(),
+	syndication: z.array(syndicationUrlSchema).optional(),
 	reactions: z.boolean().optional().default(true),
 });
 
