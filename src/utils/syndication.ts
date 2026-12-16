@@ -96,6 +96,10 @@ export function getSyndicationLink(url: string): { url: string; label: string } 
 		return null;
 	}
 
+	// URL parsing ignores leading controls and embedded tabs/newlines; do not
+	// let an AT URI with such characters bypass the stricter AT URI parser.
+	if (parsed.protocol === "at:") return null;
+
 	const hostname = parsed.hostname.replace(/^www\./, "");
 	if (BLUESKY_HOSTNAMES.includes(hostname)) return getBlueskyLink(url);
 	if (LINKEDIN_HOSTNAMES.includes(hostname)) return getLinkedInLink(url);

@@ -129,6 +129,18 @@ describe("getSyndicationLink", () => {
 	});
 
 	it.each([
+		" at://other.bsky.social/app.bsky.actor.profile/self",
+		"\tAT://other.bsky.social/app.bsky.feed.post/3moiifcssts2n",
+		"\u0000at://other.bsky.social/app.bsky.actor.profile/self",
+		"a\nt://other.bsky.social/app.bsky.actor.profile/self",
+		"AT\t://other.bsky.social/app.bsky.actor.profile/self",
+	])("rejects AT URIs with whitespace or controls that URL parsing ignores: %j", (url) => {
+		expect(getBlueskyPostUri(url)).toBeNull();
+		expect(getSyndicationLink(url)).toBeNull();
+		expect(syndicationUrlSchema.safeParse(url).success).toBe(false);
+	});
+
+	it.each([
 		"at://did:plc:abc/app.bsky.actor.profile/self",
 		"at://did:plc:abc/app.bsky.feed.post/",
 		"at://did:plc:abc/app.bsky.feed.post/..",
