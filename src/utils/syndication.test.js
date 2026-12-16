@@ -24,6 +24,31 @@ describe("getBlueskyPostUri", () => {
 		expect(getBlueskyPostUri(`${blueskyLinks[0]}?ref=example#post`)).toBe(postUri);
 	});
 
+	it("decodes an encoded profile authority before validating and converting it", () => {
+		const url = "https://bsky.app/profile/did%3Aplc%3Axetli7nktzsvhl74bhl4r4yx/post/3moiifcssts2n";
+		expect(getBlueskyPostUri(url)).toBe(postUri);
+		expect(getSyndicationLink(url)).toEqual({ url: postUrl, label: "Bluesky" });
+		expect(syndicationUrlSchema.safeParse(url).success).toBe(true);
+	});
+
+	it("preserves percent escapes within a DID across browser URL conversion", () => {
+		const uri = "at://did:web:example.com%3A443/app.bsky.feed.post/3moiifcssts2n";
+		const url = "https://bsky.app/profile/did:web:example.com%253A443/post/3moiifcssts2n";
+		expect(getSyndicationLink(uri)).toEqual({ url, label: "Bluesky" });
+		expect(getBlueskyPostUri(url)).toBe(uri);
+		expect(syndicationUrlSchema.safeParse(url).success).toBe(true);
+	});
+
+	it.each(["did%3", "did%ZZ", "did%3Aplc%3Aabc%2Fpost", "did%253Aplc%253Aabc"])(
+		"rejects malformed or invalid encoded profile authorities: %s",
+		(authority) => {
+			const url = `https://bsky.app/profile/${authority}/post/3moiifcssts2n`;
+			expect(getBlueskyPostUri(url)).toBeNull();
+			expect(getSyndicationLink(url)).toBeNull();
+			expect(syndicationUrlSchema.safeParse(url).success).toBe(false);
+		},
+	);
+
 	it.each([".", ".."])("rejects a dot-segment authority: %s", (authority) => {
 		const url = `at://${authority}/app.bsky.feed.post/3moiifcssts2n`;
 		expect(getBlueskyPostUri(url)).toBeNull();

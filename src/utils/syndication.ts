@@ -7,7 +7,7 @@ const BLUESKY_HANDLES = new Map([["th3s4mur41.me", SITE_CONFIG.atproto.did]]);
 const BLUESKY_AUTHORITY = "(did:[a-z0-9]+:[A-Za-z0-9._:%-]+|[A-Za-z0-9.-]+)";
 const BLUESKY_RECORD_KEY = "([A-Za-z0-9._~:-]{1,512})";
 const BLUESKY_AT_URI = new RegExp(`^at://${BLUESKY_AUTHORITY}/app\\.bsky\\.feed\\.post/${BLUESKY_RECORD_KEY}$`);
-const BLUESKY_WEB_PATH = new RegExp(`^/profile/${BLUESKY_AUTHORITY}/post/${BLUESKY_RECORD_KEY}/?$`);
+const BLUESKY_WEB_PATH = new RegExp(`^/profile/([^/]+)/post/${BLUESKY_RECORD_KEY}/?$`);
 const BLUESKY_POST_PATH = /^\/profile\/[^/]+\/post(?:\/|$)/;
 // Syntax follows the AT Protocol handle and DID specifications.
 const HANDLE = /^([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$/;
@@ -32,8 +32,11 @@ function isValidBlueskyAuthority(authority: string): boolean {
 
 export function getBlueskyPostUri(url: string): string | null {
 	let match: RegExpExecArray | null;
+	let authority: string;
 	if (url.startsWith("at://")) {
 		match = BLUESKY_AT_URI.exec(url);
+		if (!match) return null;
+		authority = match[1];
 	} else {
 		let parsed: URL;
 		try {
@@ -45,14 +48,21 @@ export function getBlueskyPostUri(url: string): string | null {
 		if ((parsed.protocol !== "http:" && parsed.protocol !== "https:") || !BLUESKY_HOSTNAMES.includes(hostname))
 			return null;
 		match = BLUESKY_WEB_PATH.exec(parsed.pathname);
+		if (!match) return null;
+		try {
+			// Decode only the profile segment, so encoded separators cannot alter the path.
+			authority = decodeURIComponent(match[1]);
+		} catch {
+			return null;
+		}
 	}
 
-	if (!match || !isValidBlueskyAuthority(match[1]) || match[2] === "." || match[2] === "..") return null;
+	if (!isValidBlueskyAuthority(authority) || match[2] === "." || match[2] === "..") return null;
 
 	// Use a known DID for a stable identifier; unknown handles remain usable
 	// without requiring a network lookup during the build.
-	const authority = BLUESKY_HANDLES.get(match[1].toLowerCase()) ?? match[1];
-	return `at://${authority}/app.bsky.feed.post/${match[2]}`;
+	const normalizedAuthority = BLUESKY_HANDLES.get(authority.toLowerCase()) ?? authority;
+	return `at://${normalizedAuthority}/app.bsky.feed.post/${match[2]}`;
 }
 
 function getBlueskyLink(url: string): { url: string; label: string } | null {
@@ -67,7 +77,8 @@ function getBlueskyLink(url: string): { url: string; label: string } | null {
 
 	// Keep the AT URI as the common identifier, but render an HTTPS link until
 	// AT protocol links are widely supported by clients.
-	return { url: `https://bsky.app/profile/${match[1]}/post/${match[2]}`, label: "Bluesky" };
+	const authority = match[1].replaceAll("%", "%25");
+	return { url: `https://bsky.app/profile/${authority}/post/${match[2]}`, label: "Bluesky" };
 }
 
 function getLinkedInLink(url: string): { url: string; label: string } {
