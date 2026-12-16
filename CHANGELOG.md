@@ -1,3 +1,9 @@
+# [2.79.0](https://github.com/Th3S4mur41/th3s4mur41.me/compare/v2.78.0...v2.79.0) (2026-12-16)
+
+### Features
+
+* **syndication:** enhance syndication link handling and validation ([#2738](https://github.com/Th3S4mur41/th3s4mur41.me/issues/2738)) ([b670bc3](https://github.com/Th3S4mur41/th3s4mur41.me/commit/b670bc3ddf4cffa98e5cd3cc171a61c44b9b408c))
+
 # [2.78.0](https://github.com/Th3S4mur41/th3s4mur41.me/compare/v2.77.0...v2.78.0) (2026-12-16)
 
 ### Features
