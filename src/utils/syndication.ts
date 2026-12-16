@@ -75,6 +75,6 @@ export function getSyndicationLink(url: string): { url: string; label: string } 
 
 	const hostname = parsed.hostname.replace(/^www\./, "");
 	if (hostname === "bsky.app" || hostname === "mu.social") return getBlueskyLink(url);
-	if (hostname === "linkedin.com") return getLinkedInLink(url);
+	if (hostname === "linkedin.com" || hostname === "lnkd.in") return getLinkedInLink(url);
 	return { url, label: hostname };
 }

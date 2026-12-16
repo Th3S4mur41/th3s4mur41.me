@@ -65,6 +65,17 @@ describe("getSyndicationLink", () => {
 		});
 	});
 
+	it("labels a LinkedIn short link without changing its URL", () => {
+		const url = "https://lnkd.in/p/eCgi8AxE";
+		expect(syndicationUrlSchema.safeParse(url).success).toBe(true);
+		expect(getSyndicationLink(url)).toEqual({ url, label: "LinkedIn" });
+	});
+
+	it("does not mistake a lookalike domain for LinkedIn", () => {
+		const url = "https://lnkd.in.example.com/p/eCgi8AxE";
+		expect(getSyndicationLink(url)).toEqual({ url, label: "lnkd.in.example.com" });
+	});
+
 	it("preserves non-post Bluesky links", () => {
 		const url = "https://bsky.app/profile/th3s4mur41.me";
 		expect(getSyndicationLink(url)).toEqual({ url, label: "Bluesky" });
