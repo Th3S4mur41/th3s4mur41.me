@@ -30,6 +30,39 @@ describe("getBlueskyPostUri", () => {
 		expect(getSyndicationLink(url)).toBeNull();
 		expect(syndicationUrlSchema.safeParse(url).success).toBe(false);
 	});
+
+	it.each([
+		"-bad.example",
+		"bad-.example",
+		"bad..example",
+		"example.123",
+		"singlelabel",
+		`${"a".repeat(64)}.example`,
+		`${"a.".repeat(127)}example`,
+		"did:plc:%",
+		"did:plc:abc%zz",
+		"did:plc:abc:",
+		"did:method123:abc",
+		`did:plc:${"a".repeat(2041)}`,
+	])("rejects malformed authorities in AT and browser post links: %s", (authority) => {
+		for (const url of [
+			`at://${authority}/app.bsky.feed.post/3moiifcssts2n`,
+			`https://bsky.app/profile/${authority}/post/3moiifcssts2n`,
+		]) {
+			expect(getBlueskyPostUri(url)).toBeNull();
+			expect(getSyndicationLink(url)).toBeNull();
+			expect(syndicationUrlSchema.safeParse(url).success).toBe(false);
+		}
+	});
+
+	it.each(["other.bsky.social", "did:web:example.com%3A443", "did:method:value%41"])(
+		"accepts a syntactically valid authority: %s",
+		(authority) => {
+			const url = `at://${authority}/app.bsky.feed.post/3moiifcssts2n`;
+			expect(getBlueskyPostUri(url)).toBe(url);
+			expect(syndicationUrlSchema.safeParse(url).success).toBe(true);
+		},
+	);
 });
 
 describe("getSyndicationLink", () => {
