@@ -23,6 +23,13 @@ describe("getBlueskyPostUri", () => {
 	it("ignores browser URL query parameters and fragments in the identifier", () => {
 		expect(getBlueskyPostUri(`${blueskyLinks[0]}?ref=example#post`)).toBe(postUri);
 	});
+
+	it.each([".", ".."])("rejects a dot-segment authority: %s", (authority) => {
+		const url = `at://${authority}/app.bsky.feed.post/3moiifcssts2n`;
+		expect(getBlueskyPostUri(url)).toBeNull();
+		expect(getSyndicationLink(url)).toBeNull();
+		expect(syndicationUrlSchema.safeParse(url).success).toBe(false);
+	});
 });
 
 describe("getSyndicationLink", () => {

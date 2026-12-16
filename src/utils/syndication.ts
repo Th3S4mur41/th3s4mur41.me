@@ -35,7 +35,7 @@ export function getBlueskyPostUri(url: string): string | null {
 		match = BLUESKY_WEB_PATH.exec(parsed.pathname);
 	}
 
-	if (!match || match[2] === "." || match[2] === "..") return null;
+	if (!match || match[1] === "." || match[1] === ".." || match[2] === "." || match[2] === "..") return null;
 
 	// Use a known DID for a stable identifier; unknown handles remain usable
 	// without requiring a network lookup during the build.
