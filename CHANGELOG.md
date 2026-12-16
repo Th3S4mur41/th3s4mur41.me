@@ -1,3 +1,9 @@
+# [2.78.0](https://github.com/Th3S4mur41/th3s4mur41.me/compare/v2.77.0...v2.78.0) (2026-12-16)
+
+### Features
+
+* **blog:** add first draft for an article on social media and data sovereignty with AT Protocol ([#2733](https://github.com/Th3S4mur41/th3s4mur41.me/issues/2733)) ([be55483](https://github.com/Th3S4mur41/th3s4mur41.me/commit/be55483233411d1e869990611970a845908a43b6))
+
 # [2.77.0](https://github.com/Th3S4mur41/th3s4mur41.me/compare/v2.76.1...v2.77.0) (2026-12-02)
 
 ### Features
