@@ -50,6 +50,7 @@
 		"@commitlint/config-conventional": "^21.0.2",
 		"@semantic-release/changelog": "^7.0.0",
 		"@semantic-release/git": "^11.0.1",
+		"@vale-cli/vale": "^3.31.0",
 		"ajv": "^8.20.0",
 		"astro-compress": "^2.4.4",
 		"browserslist": "^4.29.6",

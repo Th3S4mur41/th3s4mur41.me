@@ -46,3 +46,12 @@ reports/
 .env.local
 .env.production
 .env.*.local
+
+# Vale packages
+.config/vale/*
+!.config/vale/Blog/
+!.config/vale/config/
+.config/vale/config/*
+!.config/vale/config/vocabularies/
+.config/vale/config/vocabularies/*
+!.config/vale/config/vocabularies/Blog/

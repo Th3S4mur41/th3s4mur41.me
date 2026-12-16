@@ -39,3 +39,11 @@ When reviewing or editing my writing:
 6. Highlight unclear reasoning. If an edit changes meaning, confidence, or framing, or adds a claim, explain the change and ask before incorporating it.
 7. Suggest improvements, but do not completely rewrite unless requested.
 8. Do not add errors or artificial quirks, or optimize text to evade AI detectors. Detector results are not a reliable measure of authorship. If asked how AI was used, distinguish editing from generating content; do not describe a post as AI-written solely because AI helped edit it.
+
+## Vale checks
+
+- After editing prose, run `npx --no-install vale <changed-files>` on the files you changed, using the repository configuration. Do not lint the whole archive for a single-post edit.
+- Fix clear spelling and grammar mistakes. Treat stylistic and readability findings as advisory, even when a package labels them as errors.
+- Preserve technical precision, necessary detail, nuance, and my voice. Do not simplify solely to lower a readability score or rewrite solely to satisfy AI-style detectors.
+- Do not disable rules or add vocabulary entries merely to obtain a clean run. Propose justified exceptions for intentional wording, names, and technical terms rather than changing the configuration without approval.
+- Report remaining findings and explain deliberate exceptions. If Vale cannot run or its packages are missing, report that limitation rather than claiming validation passed.
