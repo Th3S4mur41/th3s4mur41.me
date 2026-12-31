@@ -27,6 +27,10 @@ updates:
       commitlint:
         patterns:
           - "@commitlint/*"
+      semantic-release:
+        patterns:
+          - "semantic-release"
+          - "@semantic-release/*"
       typescript-eslint:
         patterns:
           - "@typescript-eslint/*"
